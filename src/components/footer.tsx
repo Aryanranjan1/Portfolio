@@ -7,6 +7,7 @@ import { getFooterContent } from "@/lib/footer/get-footer-content";
 import ScrollReveal from "@/components/ScrollReveal";
 import { applicationAssets } from "@/lib/application-assets";
 import FooterSocialLinks from "@/components/FooterSocialLinks";
+import { analyticsLinkAttributes, resumeDownloadAttributes } from "@/lib/analytics/events";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -27,6 +28,13 @@ const decorativeText = {
   item: "// 009",
   worldwide: "// Working worldwide.",
 };
+
+function footerResourceAnalyticsAttributes(resource: { label: string; url: string }) {
+  if (/\b(resume|curriculum vitae|cv)\b/i.test(resource.label)) {
+    return resumeDownloadAttributes("footer_resource");
+  }
+  return analyticsLinkAttributes(resource.url, "footer_resource");
+}
 
 export default async function Footer() {
   const content = await getFooterContent();
@@ -99,7 +107,7 @@ export default async function Footer() {
               opportunities, or just interesting ideas.
             </p>
 
-            <Link href="/contact" className={styles["hero-cta"]}>
+            <Link href="/contact" {...analyticsLinkAttributes("/contact", "footer_cta")} className={styles["hero-cta"]}>
               <span>GET IN TOUCH</span>
 
               <span
@@ -190,6 +198,7 @@ export default async function Footer() {
 
             <Link
               href="/contact"
+              {...analyticsLinkAttributes("/contact", "footer_cta")}
               className={styles["connect-link"]}
             >
               <span>LET’S CONNECT</span>
@@ -258,6 +267,7 @@ export default async function Footer() {
 
                     <Link
                       href="/contact"
+                      {...analyticsLinkAttributes("/contact", "footer_cta")}
                       className={styles["footer-link"]}
                     >
                       Contact
@@ -290,7 +300,7 @@ export default async function Footer() {
                   }
                 >
                   <nav className={styles["footer-links"]}>
-                    {content.exploreItems.map((item) => <a className={styles["footer-link"]} href={item.url} key={item.id}>{item.label}</a>)}
+                    {content.exploreItems.map((item) => <a className={styles["footer-link"]} href={item.url} {...analyticsLinkAttributes(item.url, "footer_explore")} key={item.id}>{item.label}</a>)}
                   </nav>
                 </div>
               </div>
@@ -320,7 +330,7 @@ export default async function Footer() {
                 >
                   <nav className={styles["footer-links"]}>
                     {content.resources.map((resource) => (
-                      <a className={styles["footer-link"]} href={resource.url} key={resource.id}>
+                      <a className={styles["footer-link"]} href={resource.url} {...footerResourceAnalyticsAttributes(resource)} key={resource.id}>
                         {resource.label}
                       </a>
                     ))}
@@ -426,6 +436,7 @@ export default async function Footer() {
 
                 <Link
                   href="/contact"
+                  {...analyticsLinkAttributes("/contact", "footer_cta")}
                   className={styles["footer-link"]}
                 >
                   Contact
@@ -443,7 +454,7 @@ export default async function Footer() {
               </h3>
 
               <nav className={styles["footer-links"]}>
-                {content.exploreItems.map((item) => <a className={styles["footer-link"]} href={item.url} key={item.id}>{item.label}</a>)}
+                {content.exploreItems.map((item) => <a className={styles["footer-link"]} href={item.url} {...analyticsLinkAttributes(item.url, "footer_explore")} key={item.id}>{item.label}</a>)}
               </nav>
             </div>
 
@@ -458,7 +469,7 @@ export default async function Footer() {
 
               <nav className={styles["footer-links"]}>
                 {content.resources.map((resource) => (
-                  <a className={styles["footer-link"]} href={resource.url} key={resource.id}>
+                  <a className={styles["footer-link"]} href={resource.url} {...footerResourceAnalyticsAttributes(resource)} key={resource.id}>
                     {resource.label}
                   </a>
                 ))}

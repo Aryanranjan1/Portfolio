@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { analyticsLinkAttributes, resumeDownloadAttributes } from "@/lib/analytics/events";
 
 const links = [
   { href: "/", label: "Home" },
@@ -164,6 +165,7 @@ export default function Navbar({ personName, resumeUrl }: { personName: string; 
                   <Link
                     key={link.href}
                     href={link.href}
+                    {...analyticsLinkAttributes(link.href, "navbar_desktop")}
                     aria-current={active ? "page" : undefined}
                     className={`
                       group
@@ -218,7 +220,7 @@ export default function Navbar({ personName, resumeUrl }: { personName: string; 
           ========================================================== */}
 
           {resumeUrl ? <a
-            href={resumeUrl} target="_blank" rel="noopener noreferrer" title="Open resume" aria-label="Open resume in a new tab"
+            href={resumeUrl} {...resumeDownloadAttributes("navbar_desktop")} target="_blank" rel="noopener noreferrer" title="Open resume" aria-label="Open resume in a new tab"
             className="
               hidden
               h-10.75
@@ -611,6 +613,7 @@ export default function Navbar({ personName, resumeUrl }: { personName: string; 
                         >
                           <Link
                             href={link.href}
+                            {...analyticsLinkAttributes(link.href, "navbar_mobile")}
                             aria-current={
                               active
                                 ? "page"
@@ -667,7 +670,7 @@ export default function Navbar({ personName, resumeUrl }: { personName: string; 
                       );
                     })}
                     <li className={`border-b border-black/10 transition-all duration-700 motion-reduce:transition-none ${menuOpen ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"}`} style={{ transitionDelay: menuOpen ? `${150 + links.length * 60}ms` : "0ms" }}>
-                      {resumeUrl ? <a href={resumeUrl} target="_blank" rel="noopener noreferrer" onClick={closeMenu} className="group flex items-center justify-between py-5"><span className="text-[clamp(2.5rem,11vw,5rem)] font-medium leading-none tracking-tighter text-black/50 transition-transform duration-300 group-hover:translate-x-2 motion-reduce:transition-none">Resume</span><span aria-hidden="true" className="text-lg opacity-30">↗</span></a> : <button type="button" onClick={() => { closeMenu(); notifyResumeUnavailable(); }} className="group flex w-full items-center justify-between py-5 text-left"><span className="text-[clamp(2.5rem,11vw,5rem)] font-medium leading-none tracking-tighter text-black/50 transition-transform duration-300 group-hover:translate-x-2 motion-reduce:transition-none">Resume</span><span aria-hidden="true" className="text-lg opacity-30">↗</span></button>}
+                      {resumeUrl ? <a href={resumeUrl} {...resumeDownloadAttributes("navbar_mobile")} target="_blank" rel="noopener noreferrer" onClick={closeMenu} className="group flex items-center justify-between py-5"><span className="text-[clamp(2.5rem,11vw,5rem)] font-medium leading-none tracking-tighter text-black/50 transition-transform duration-300 group-hover:translate-x-2 motion-reduce:transition-none">Resume</span><span aria-hidden="true" className="text-lg opacity-30">↗</span></a> : <button type="button" onClick={() => { closeMenu(); notifyResumeUnavailable(); }} className="group flex w-full items-center justify-between py-5 text-left"><span className="text-[clamp(2.5rem,11vw,5rem)] font-medium leading-none tracking-tighter text-black/50 transition-transform duration-300 group-hover:translate-x-2 motion-reduce:transition-none">Resume</span><span aria-hidden="true" className="text-lg opacity-30">↗</span></button>}
                     </li>
                   </ul>
                 </nav>
@@ -727,6 +730,7 @@ export default function Navbar({ personName, resumeUrl }: { personName: string; 
 
                   <Link
                     href="/contact"
+                    {...analyticsLinkAttributes("/contact", "navbar_mobile")}
                     onClick={closeMenu}
                     className="
                       rounded-lg

@@ -10,6 +10,7 @@ import type { ProjectContent } from "@/lib/projects/get-project-content";
 import styles from "./ProjectsPageClient.module.css";
 import ScrollReveal from "@/components/ScrollReveal";
 import FeaturedProject from "@/components/FeaturedProject";
+import { analyticsLinkAttributes } from "@/lib/analytics/events";
 
 type ProjectsPageClientProps = {
   projects: ProjectContent[];
@@ -240,7 +241,7 @@ export default function ProjectsPageClient({
 
             {/* Always the last cell of the grid, on every page, regardless of
                 filters/search/pagination. Behaves like a button → /contact. */}
-            <Link href="/contact" className={styles.emptyCard}>
+            <Link href="/contact" {...analyticsLinkAttributes("/contact", "project_listing")} className={styles.emptyCard}>
               <div className={styles.emptyInner}>
                 <span className={styles.plus}>+</span>
                 <strong>NEW IDEAS</strong>
@@ -319,7 +320,7 @@ export default function ProjectsPageClient({
       </p>
     </div>
 
-    <Link href="/contact" className={styles.ctaAction}>
+    <Link href="/contact" {...analyticsLinkAttributes("/contact", "project_listing")} className={styles.ctaAction}>
       <span>Get In Touch</span>
       <span>→</span>
     </Link>

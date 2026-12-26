@@ -1,5 +1,6 @@
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import AnalyticsInteractionListener from "@/components/AnalyticsInteractionListener";
 
 export default async function PublicLayout({
   children,
@@ -11,6 +12,7 @@ export default async function PublicLayout({
       {children}
       <Analytics />
       <SpeedInsights />
+      <AnalyticsInteractionListener />
     </>
   );
 }

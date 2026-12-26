@@ -12,6 +12,7 @@ export async function getContactContent() {
     .filter((method) => method.type !== "location" && method.url)
     .map((method) => ({
       id: method.id,
+      type: method.type,
       label: method.label,
       value: method.value ?? method.url ?? "",
       href: method.url!,
@@ -23,6 +24,7 @@ export async function getContactContent() {
   if (settings?.primaryEmail && !/example\.(com|org)|your-email/i.test(settings.primaryEmail) && !configuredMethods.some((method) => method.type === "email")) {
     contactMethods.unshift({
       id: "primary-email",
+      type: "email",
       label: "Email",
       value: settings.primaryEmail,
       href: `mailto:${settings.primaryEmail}`,

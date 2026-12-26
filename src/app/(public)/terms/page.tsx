@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getAbsoluteSiteUrl } from "@/lib/site-origin";
 import PublicSiteShell from "@/components/PublicSiteShell";
 import styles from "../LegalPage.module.css";
+import { analyticsLinkAttributes } from "@/lib/analytics/events";
 import { getDefaultSocialImageMetadata } from "@/lib/seo/default-social-image";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -343,7 +344,7 @@ export default function TermsPage() {
 
             <section className={styles.section} id="contact">
               <h2>16. Contact</h2>
-              <p>For questions about these Terms of Use, published materials, project demonstrations, or the website, use the current contact methods on the <a href="/contact">Contact page</a>.</p>
+              <p>For questions about these Terms of Use, published materials, project demonstrations, or the website, use the current contact methods on the <a href="/contact" {...analyticsLinkAttributes("/contact", "terms_page")}>Contact page</a>.</p>
               <p>Please describe your enquiry clearly. Avoid including:</p>
               <ul>
                 <li>Passwords or confidential credentials.</li>

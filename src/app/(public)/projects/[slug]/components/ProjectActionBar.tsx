@@ -1,5 +1,6 @@
 /* eslint-disable react/jsx-no-comment-textnodes */
 import styles from "../ProjectPage.module.css";
+import { analyticsLinkAttributes } from "@/lib/analytics/events";
 
 type ProjectLink = {
   id: string;
@@ -37,6 +38,7 @@ export default function ProjectActionBar({
                 key={link.id}
                 className={styles.projectAction}
                 href={link.url}
+                {...analyticsLinkAttributes(link.url, "project_resource")}
                 target="_blank"
                 rel="noopener noreferrer"
               >

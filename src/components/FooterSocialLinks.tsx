@@ -1,5 +1,6 @@
 import SocialIcon from "./SocialIcon";
 import type { FooterSocialLink } from "@/lib/footer/map-footer-social-links";
+import { analyticsLinkAttributes } from "@/lib/analytics/events";
 
 export default function FooterSocialLinks({
   links,
@@ -16,6 +17,7 @@ export default function FooterSocialLinks({
         <a
           key={link.type}
           href={link.href}
+          {...analyticsLinkAttributes(link.href, "footer_social")}
           className={linkClassName}
           aria-label={link.label}
           {...(["youtube", "threads", "instagram"].includes(link.type)

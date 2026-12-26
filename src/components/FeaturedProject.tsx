@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ProjectContent } from "@/lib/projects/get-project-content";
+import { analyticsLinkAttributes } from "@/lib/analytics/events";
 import styles from "./FeaturedProject.module.css";
 
 function Arrow({ direction }: { direction: "left" | "right" }) {
@@ -187,6 +188,7 @@ export default function FeaturedProject({ project }: { project: ProjectContent }
                   <dd>
                     <a
                       href={project.liveUrl}
+                      {...analyticsLinkAttributes(project.liveUrl, "project_resource")}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -204,6 +206,7 @@ export default function FeaturedProject({ project }: { project: ProjectContent }
                 <a
                   className={styles.secondary}
                   href={project.liveUrl}
+                  {...analyticsLinkAttributes(project.liveUrl, "project_resource")}
                   target="_blank"
                   rel="noopener noreferrer"
                 >

@@ -18,6 +18,7 @@ import ScrollReveal from "@/components/ScrollReveal";
 import PublicSiteShell from "@/components/PublicSiteShell";
 import { getMediaById } from "@/lib/convex/queries/media";
 import { getDefaultSocialImageMetadata } from "@/lib/seo/default-social-image";
+import ProjectViewTracker from "@/components/ProjectViewTracker";
 
 type ProjectPageProps = {
   params: Promise<{
@@ -150,6 +151,7 @@ export default async function ProjectPage({
     <PublicSiteShell>
       <main className={styles.page}>
       <ScrollReveal />
+      <ProjectViewTracker slug={project.slug} category={project.categories[0]?.name ?? project.projectType} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }} />
       {/* ------------------------------------------------------------------ */}
       {/* HERO                                                               */}

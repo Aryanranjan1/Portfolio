@@ -16,6 +16,7 @@ import ScrollReveal from "@/components/ScrollReveal";
 import PublicSiteShell from "@/components/PublicSiteShell";
 import { getDefaultSocialImageMetadata } from "@/lib/seo/default-social-image";
 import { getDiscussionTocNumber } from "@/lib/blog/toc-number";
+import { analyticsLinkAttributes } from "@/lib/analytics/events";
 
 // New article slugs are generated on demand; ISR then refreshes them periodically.
 export async function generateStaticParams() {
@@ -193,9 +194,9 @@ function BlockRenderer({ block }: { block: BlogBlock }) {
       const url = typeof data.url === "string" ? data.url : "";
       const title = typeof data.title === "string" && data.title.trim() ? data.title : "Article video";
       const source = classifyVideoSource(url);
-      if (source.type === "direct") return <figure className={styles.videoBlock}><video controls preload="metadata" aria-label={title}><source src={source.url} type={source.mimeType} />Your browser does not support inline video playback. <a href={source.url}>Open the video</a>.</video></figure>;
-      if (source.type === "youtube" || source.type === "vimeo") return <figure className={styles.videoBlock}><div className={styles.mediaFrame}><iframe src={source.url} title={title} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen /></div><figcaption><a href={url} target="_blank" rel="noopener noreferrer">Open video at its source ↗</a></figcaption></figure>;
-      return <figure className={styles.videoBlock}><a href={url} target="_blank" rel="noopener noreferrer" className={styles.videoLink}><span className={styles.playButton}>→</span><span>{title} · Open video externally</span></a></figure>;
+      if (source.type === "direct") return <figure className={styles.videoBlock}><video controls preload="metadata" aria-label={title}><source src={source.url} type={source.mimeType} />Your browser does not support inline video playback. <a href={source.url} {...analyticsLinkAttributes(source.url, "blog_content")}>Open the video</a>.</video></figure>;
+      if (source.type === "youtube" || source.type === "vimeo") return <figure className={styles.videoBlock}><div className={styles.mediaFrame}><iframe src={source.url} title={title} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen /></div><figcaption><a href={url} {...analyticsLinkAttributes(url, "blog_content")} target="_blank" rel="noopener noreferrer">Open video at its source ↗</a></figcaption></figure>;
+      return <figure className={styles.videoBlock}><a href={url} {...analyticsLinkAttributes(url, "blog_content")} target="_blank" rel="noopener noreferrer" className={styles.videoLink}><span className={styles.playButton}>→</span><span>{title} · Open video externally</span></a></figure>;
     }
 
     case "quote":
@@ -307,7 +308,7 @@ function BlockRenderer({ block }: { block: BlogBlock }) {
             <p>{data.description}</p>
           ) : null}
           {typeof data.url === "string" ? (
-            <a href={data.url} target="_blank" rel="noopener noreferrer">
+            <a href={data.url} {...analyticsLinkAttributes(data.url, "blog_content")} target="_blank" rel="noopener noreferrer">
               Open tool →
             </a>
           ) : null}
@@ -321,7 +322,7 @@ function BlockRenderer({ block }: { block: BlogBlock }) {
       if (!source) {
         return (
           <figure className={styles.embed}>
-            <a href={url} target="_blank" rel="noopener noreferrer">
+            <a href={url} {...analyticsLinkAttributes(url, "blog_content")} target="_blank" rel="noopener noreferrer">
               {typeof data.title === "string" ? data.title : "Open embedded resource"}
             </a>
           </figure>
@@ -340,7 +341,7 @@ function BlockRenderer({ block }: { block: BlogBlock }) {
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen
           />
-          <figcaption><a href={url} target="_blank" rel="noopener noreferrer">Open at {source.provider} ↗</a><span> If the frame is blank, the provider may block embedding.</span></figcaption>
+          <figcaption><a href={url} {...analyticsLinkAttributes(url, "blog_content")} target="_blank" rel="noopener noreferrer">Open at {source.provider} ↗</a><span> If the frame is blank, the provider may block embedding.</span></figcaption>
           {typeof data.caption === "string" ? (
             <figcaption>{data.caption}</figcaption>
           ) : null}
@@ -391,6 +392,7 @@ function SocialLinks({
     <div className={styles.socialLinks}>
       <a
         href={`https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`}
+        {...analyticsLinkAttributes(`https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`, "blog_share")}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Share on X"
@@ -399,6 +401,7 @@ function SocialLinks({
       </a>
       <a
         href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
+        {...analyticsLinkAttributes(`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`, "blog_share")}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Share on LinkedIn"
@@ -407,6 +410,7 @@ function SocialLinks({
       </a>
       <a
         href="https://github.com/"
+        {...analyticsLinkAttributes("https://github.com/", "blog_share")}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="GitHub"

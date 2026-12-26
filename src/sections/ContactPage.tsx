@@ -1,12 +1,13 @@
 /* eslint-disable react/jsx-no-comment-textnodes */
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useRef, useState } from "react";
 import Image from "next/image";
 import { submitContactAction } from "@/app/actions/contact";
 import SocialIcon from "@/components/SocialIcon";
 import styles from "./ContactPage.module.css";
 import ScrollReveal from "@/components/ScrollReveal";
+import { analyticsLinkAttributes, otherSocialLinkAttributes, trackAnalyticsEvent } from "@/lib/analytics/events";
 
 type FormState = {
   name: string;
@@ -23,7 +24,7 @@ const initialForm: FormState = {
 };
 
 type ContactContent = {
-  contactMethods: Array<{ id: string; label: string; value: string; href: string; icon: string; iconMode?: string; iconName?: string; iconUrl?: string | null }>;
+  contactMethods: Array<{ id: string; type: string; label: string; value: string; href: string; icon: string; iconMode?: string; iconName?: string; iconUrl?: string | null }>;
   faqs: Array<{ id: string; question: string; answer: string }>;
   location: string;
   availabilityText: string;
@@ -103,6 +104,7 @@ export default function ContactPage({ contactMethods, faqs, location, availabili
   const [form, setForm] = useState(initialForm);
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error" | "rate">("idle");
   const [openFaq, setOpenFaq] = useState(0);
+  const submittingRef = useRef(false);
 
   const updateField = (field: keyof FormState, value: string) => {
     setForm((current) => ({ ...current, [field]: value }));
@@ -111,6 +113,8 @@ export default function ContactPage({ contactMethods, faqs, location, availabili
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (submittingRef.current) return;
+    submittingRef.current = true;
     setStatus("submitting");
 
     try {
@@ -118,11 +122,14 @@ export default function ContactPage({ contactMethods, faqs, location, availabili
       if (result.success) {
         setForm(initialForm);
         setStatus("success");
+        trackAnalyticsEvent({ event: "contact_submit", form_type: "contact_page", submission_status: "success" });
       } else {
         setStatus(result.error === "CONFLICT" ? "rate" : "error");
       }
     } catch {
       setStatus("error");
+    } finally {
+      submittingRef.current = false;
     }
   }
 
@@ -279,6 +286,9 @@ export default function ContactPage({ contactMethods, faqs, location, availabili
                     key={method.id}
                     className={styles.method}
                     href={method.href}
+                    {...(method.type === "other" && /^https?:\/\//i.test(method.href)
+                      ? otherSocialLinkAttributes("contact_page")
+                      : analyticsLinkAttributes(method.href, "contact_page"))}
                     target={method.href.startsWith("http") ? "_blank" : undefined}
                     rel={method.href.startsWith("http") ? "noopener noreferrer" : undefined}
                   >

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getAbsoluteSiteUrl } from "@/lib/site-origin";
 import PublicSiteShell from "@/components/PublicSiteShell";
 import styles from "../LegalPage.module.css";
+import { analyticsLinkAttributes } from "@/lib/analytics/events";
 import { getDefaultSocialImageMetadata } from "@/lib/seo/default-social-image";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -143,7 +144,7 @@ export default function PrivacyPage() {
                 <li>There is currently no application-level email delivery for these submissions.</li>
                 <li>Messages remain in the database until an administrator removes them, subject to this policy.</li>
               </ul>
-              <p>If you need to correct or request deletion of information in a previous submission, contact the site operator through the <a href="/contact">Contact page</a>.</p>
+              <p>If you need to correct or request deletion of information in a previous submission, contact the site operator through the <a href="/contact" {...analyticsLinkAttributes("/contact", "privacy_policy")}>Contact page</a>.</p>
             </section>
 
             <section className={styles.section} id="comments">
@@ -295,7 +296,7 @@ export default function PrivacyPage() {
                 <li>Object to or restrict certain processing.</li>
                 <li>Complain to a relevant data protection authority.</li>
               </ul>
-              <p>To make a request, contact the site operator through the <a href="/contact">Contact page</a> and describe it clearly. The operator may need to verify your identity or connection to the information before acting. Requests are handled subject to applicable legal requirements, response periods, and exceptions.</p>
+              <p>To make a request, contact the site operator through the <a href="/contact" {...analyticsLinkAttributes("/contact", "privacy_policy")}>Contact page</a> and describe it clearly. The operator may need to verify your identity or connection to the information before acting. Requests are handled subject to applicable legal requirements, response periods, and exceptions.</p>
               <p>These rights are not absolute in every jurisdiction or circumstance. Information may need to be retained where required by law or where another valid legal basis applies. This policy does not promise that every listed right applies to every visitor.</p>
             </section>
 
@@ -319,7 +320,7 @@ export default function PrivacyPage() {
 
             <section className={styles.section} id="contact">
               <h2>16. Contact and Privacy Enquiries</h2>
-              <p>For questions about this policy or to request access, correction, or deletion of personal information you submitted, use the current contact methods on the <a href="/contact">Contact page</a>.</p>
+              <p>For questions about this policy or to request access, correction, or deletion of personal information you submitted, use the current contact methods on the <a href="/contact" {...analyticsLinkAttributes("/contact", "privacy_policy")}>Contact page</a>.</p>
               <p>Please describe your request clearly and do not include passwords or unnecessary sensitive information in a privacy enquiry.</p>
             </section>
 

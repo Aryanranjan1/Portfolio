@@ -14,6 +14,7 @@ import {
 } from "react";
 
 import type { ProjectContent } from "@/lib/projects/get-project-content";
+import { analyticsLinkAttributes } from "@/lib/analytics/events";
 import ScrollReveal from "@/components/ScrollReveal";
 import layout from "./ProjectSectionLayout.module.css";
 
@@ -350,7 +351,7 @@ export default function ProjectsSectionClient({
 
             <div className="detail-actions">
               {currentProject.liveUrl && (
-                <a href={currentProject.liveUrl} className={`live-button${currentProject.caseStudyUrl ? "" : " live-button-wide"}`} target="_blank" rel="noreferrer">
+                <a href={currentProject.liveUrl} {...analyticsLinkAttributes(currentProject.liveUrl, "project_resource")} className={`live-button${currentProject.caseStudyUrl ? "" : " live-button-wide"}`} target="_blank" rel="noreferrer">
                   <span>VIEW LIVE PROJECT</span>
                   <span aria-hidden="true" className="live-arrow">→</span>
                 </a>
